@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-file_path = Path("data/raw/nsw_september_2026.csv")
+file_path = Path("data/raw/PRICE_AND_DEMAND_202609_NSW1.csv")
 
 if not file_path.exists():
     raise FileNotFoundError(f"CSV not found: {file_path}")
