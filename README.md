@@ -21,9 +21,9 @@ The script downloads NSW1 price and demand files from AEMO, updates `dist/market
 | `--port 8080` | Change the local port. |
 | `--no-browser` | Print the address without opening a browser. |
 
-Choose 24 hours, 7 days, 30 days or 90 days. Toggle a series in the legend or focus the chart and use the arrow keys to inspect values. Export CSV saves hourly statistics for the selected window.
+Choose 24 hours, 7 days, 30 days, 90 days or 180 days. Toggle a series in the legend or focus the chart and use the arrow keys to inspect values. Export CSV saves hourly statistics for the selected window.
 
-The dashboard uses the latest 2,160 complete hours available in AEMO's monthly files. Completed months are cached under `data/raw/`. Each five-minute interval belongs to its start time in AEST, so midnight settlements count toward the previous day. Longer views group hours into consecutive 24-hour blocks. Averages use all five-minute readings. Peaks are individual readings and spikes count intervals strictly above AUD 300/MWh, following the [Power BI prototype](powerbi/README.md).
+The dashboard uses the latest 4,320 complete hours available in AEMO's monthly files. Completed months are cached under `data/raw/`. Each five-minute interval belongs to its start time in AEST, so midnight settlements count toward the previous day. Longer views group hours into consecutive 24-hour blocks. Averages use all five-minute readings. Peaks are individual readings and spikes count intervals strictly above AUD 300/MWh, following the [Power BI prototype](powerbi/README.md).
 
 ### Publish on GitHub Pages
 

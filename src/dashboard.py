@@ -19,7 +19,7 @@ SNAPSHOT = DIST / "market.json"
 BASE = "https://www.aemo.com.au/aemo/data/nem/priceanddemand"
 AEST = timezone(timedelta(hours=10))
 STEP = timedelta(minutes=5)
-HOURS = 90 * 24
+HOURS = 180 * 24
 
 
 def parse_month(content, month, complete):

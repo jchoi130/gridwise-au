@@ -17,7 +17,7 @@ header{background:#0e213c url("grid.svg") right bottom / auto 100% no-repeat;col
 .actions{margin:24px 0 16px}
 .actions h2{margin-right:auto}
 #period{color:#c7e1ee}
-#download:disabled{opacity:.6;cursor:wait}
+button:disabled{opacity:.55;cursor:default}
 
 .bar,.heading,.actions,.brand,.region,button,.chartHeading,.legend,.axes,#ranges{display:flex;align-items:center}
 .chartHeading,.axes{justify-content:space-between}
@@ -101,7 +101,8 @@ tbody tr:hover{background:#effaf8}
 }
 @media(max-width:460px){
   #ranges{flex:1}
-  #ranges button{width:25%;padding:0}
+  #ranges button{flex:1;width:auto;padding:0}
+  #ranges button:last-child{flex:1.3}
   #download{padding:0 8px}
   .metric strong{display:block}
   .metric small{font-size:11px}

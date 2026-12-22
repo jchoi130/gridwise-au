@@ -155,7 +155,9 @@ async function load() {
   const response = await fetch("./market.json",{cache:"no-cache"});
   if (!response.ok) throw Error(response.status);
   data = await response.json();
-  if (data.length !== 2160) throw Error("Incomplete snapshot");
+  const buttons = document.querySelectorAll("#ranges button");
+  if (data.length < 168) throw Error("Incomplete snapshot");
+  for (const button of buttons) button.disabled = +button.dataset.hours > data.length;
   for (const row of data) row.start = Date.parse(row.start+"Z");
   $("#report").hidden = false;
   $("#ranges").inert = false;
