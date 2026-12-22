@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 950 235">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+   <stop stop-color="#0e213c"/><stop offset=".42" stop-color="#164b64"/>
+   <stop offset=".82" stop-color="#55bdb3"/><stop offset="1" stop-color="#ffda92"/>
+  </linearGradient>
+  <linearGradient id="fade">
+   <stop stop-color="#0e213c"/><stop offset=".4" stop-color="#0e213c" stop-opacity="0"/>
+  </linearGradient>
+  <g id="tower" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+   <path d="M-24 180L-10 110 -6 44 0 0 6 44 10 110 24 180M-6 44H6M-10 110H10M-18 150H18"/>
+   <path stroke-width="1.5" d="M-23 179L18 150 -10 110 9 88 -8 66 6 44 -4 27 2 13M23 179L-18 150 10 110 -9 88 8 66 -6 44 4 27 -2 13M-13 127H13"/>
+   <path d="M-5 28L-34 39H34L5 28M-7 53L-41 65H41L7 53M-9 78L-47 90H47L9 78"/>
+   <path stroke-width="1.5" d="M-23 35L-15 39 -10 30M23 35L15 39 10 30M-29 61L-20 65 -14 55M29 61L20 65 14 55M-35 86L-26 90 -18 81M35 86L26 90 18 81"/>
+   <path stroke-width="3" d="M-32 39v8M32 39v8M-39 65v8M39 65v8M-45 90v8M45 90v8"/>
+  </g>
+ </defs>
+ <path fill="url(#dusk)" d="M0 0H950V235H0Z"/>
+ <circle fill="#ffcf80" cx="583" cy="159" r="48"/>
+ <path fill="#48959a" d="M0 184L209 127 283 145 349 137 445 161 510 149 585 165 657 143 689 148 790 119 906 152 950 144V235H0Z"/>
+ <path fill="#27687b" d="M0 193L282 157 361 175 433 156 565 185 647 165 709 174 796 148 873 165 950 132V235H0Z"/>
+ <path fill="#18445b" d="M0 192L213 165 318 183 413 177 507 193 599 187 731 204 950 161V235H0Z"/>
+ <g color="#12354b">
+  <use xlink:href="#tower" transform="translate(280 123) scale(.4)"/>
+  <use xlink:href="#tower" transform="translate(441 88) scale(.64)"/>
+ </g>
+ <g fill="none" stroke="#102c43" stroke-width="1.2">
+  <path d="M0 120Q145 188 267 142Q337 161 421 118Q556 178 709 82Q849 143 950 91M0 125Q152 191 293 142Q369 158 461 118Q592 169 773 82Q863 126 950 77"/>
+  <path d="M0 132Q145 196 264 152Q336 173 416 135Q556 198 702 108Q849 167 950 117M0 136Q152 200 296 152Q369 174 466 135Q592 191 780 108Q863 153 950 103"/>
+  <path d="M0 142Q145 206 262 162Q336 188 412 151Q556 213 696 133Q849 193 950 142M0 146Q152 210 298 162Q369 186 470 151Q592 210 786 133Q863 177 950 128"/>
+ </g>
+ <use xlink:href="#tower" transform="translate(741 35)" color="#0e213c"/>
+ <path fill="#0e213c" d="M0 200L159 181 253 202 349 189 462 212 549 205 627 217 736 202 810 194 892 204 950 186V235H0Z"/>
+ <path fill="url(#fade)" d="M0 0H950V235H0Z"/>
+</svg>

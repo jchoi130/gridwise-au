@@ -1,6 +1,41 @@
-GridWise AU
+# GridWise AU
 
 An open-source learning project exploring Australian electricity market data, wholesale price trends, and future forecasting.
+
+## Browser dashboard
+
+[Explore the NSW electricity dashboard](https://ikelaiah.github.io/gridwise-au/)
+
+Run this command from the repository root with Python 3.10 or newer. The dashboard uses the standard library and needs no Power BI, PostgreSQL, npm or pip setup.
+
+```sh
+python src/dashboard.py
+```
+
+The script downloads NSW1 price and demand files from AEMO, updates `dist/market.json`, then opens [the dashboard](http://127.0.0.1:8000/). Press Ctrl+C to stop the local server. Restart to refresh. If a download fails, the server warns you and uses the saved snapshot. Check the date range above the chart for coverage.
+
+| Option | Behaviour |
+| --- | --- |
+| `--offline` | Serve the included snapshot without contacting AEMO. |
+| `--build` | Refresh the static files and exit. A failed refresh returns a nonzero exit code. |
+| `--port 8080` | Change the local port. |
+| `--no-browser` | Print the address without opening a browser. |
+
+Choose 24 hours, 7 days, 30 days, 90 days or 180 days. Toggle a series in the legend or focus the chart and use the arrow keys to inspect values. Export CSV saves hourly statistics for the selected window.
+
+The dashboard uses the latest 4,320 complete hours available in AEMO's monthly files. Completed months are cached under `data/raw/`. Each five-minute interval belongs to its start time in AEST, so midnight settlements count toward the previous day. Longer views group hours into consecutive 24-hour blocks. Averages use all five-minute readings. Peaks are individual readings and spikes count intervals strictly above AUD 300/MWh, following the [Power BI prototype](powerbi/README.md).
+
+### Household Insights
+
+[Open Household Insights](https://ikelaiah.github.io/gridwise-au/#household) to compare median hourly wholesale prices for weekdays and weekends across the full snapshot. Each cell groups hourly averages by hour starting in AEST and converts AUD/MWh to cents/kWh by dividing by ten. This historical view is independent of the Market overview time range.
+
+The calculator uses your own retail usage rate. Choose an editable example or a custom appliance. Energy per run is average watts × minutes ÷ 60,000 in kWh. Multiply by your rate in cents/kWh and divide by 100 for dollars per run. The yearly estimate assumes 52 identical weeks. Fixed supply charges are excluded. If rates change during a run, calculate each part separately. Calculator inputs stay in the browser.
+
+### Publish on GitHub Pages
+
+In your fork, enable Actions and select **Settings → Pages → Source → GitHub Actions**. Once the workflow is on the default branch, run **Actions → GridWise Pages → Run workflow**. It also runs daily. Each successful run publishes only `dist/` with a fresh snapshot. A failed build leaves the previous deployment in place. The workflow does not commit data to the repository.
+
+The site uses relative paths and runs entirely in the browser. You can also copy `dist/` to any static web server. Opening the HTML directly from the filesystem may block the data request.
 
 📖 Project Overview
 
@@ -18,7 +53,7 @@ Identify patterns across different months, seasons, and times of day.
 
 Develop practical skills in Python, SQL, data analysis, and visualisation.
 
-Eventually build simple forecasting models and an interactive dashboard.
+Eventually build simple forecasting models.
 
 Note: Wholesale electricity prices are different from the retail electricity tariffs paid by households.
 

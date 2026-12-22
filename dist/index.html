@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="bolt.svg">
+  <title>Market overview · GridWise AU</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="household.css">
+  <script defer src="dashboard.js"></script>
+  <script defer src="household.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+      <path fill="#51ead0" d="M15 1H29L18 15H32L9 35L15 21H2Z"/>
+    </svg>GridWise <span>AU</span>
+  </div>
+  <div class="region"><svg width="17" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+  </svg> NSW1 <span>New South Wales &amp; ACT</span></div>
+</div>
+  <div class="wrap heading">
+    <div><h1>Market overview</h1><div role="status" id="period">Loading NSW market data…</div>
+      <div id="homePeriod" hidden>Loading NSW market data…</div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Dashboard">
+    <a href="#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Market overview</a>
+    <a href="#household"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Household Insights</a>
+  </nav>
+  <div id="marketView">
+    <div class="actions">
+      <h2>NSW market data</h2>
+      <div id="ranges" role="group" aria-label="Time range">
+        <button data-hours="24">24H</button><button data-hours="168">7D</button>
+        <button data-hours="720">30D</button><button data-hours="2160">90D</button>
+        <button data-hours="4320">180D</button>
+      </div>
+      <button id="download" disabled>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>Export CSV
+      </button>
+    </div>
+  <div id="report" hidden>
+    <section id="metrics" aria-label="Key statistics"></section>
+    <section class="panel">
+      <div class="chartHeading"><h2>Price &amp; demand</h2>
+        <div class="legend">
+          <button id="price" aria-pressed="true">Wholesale price</button>
+          <button id="demand" aria-pressed="true">Demand</button>
+        </div>
+      </div>
+      <div class="axes"><span>Price (AUD/MWh)</span><span>Demand (MW)</span></div>
+      <div id="plot" tabindex="0" role="group" aria-label="Average price and demand. Use arrow keys to inspect values.">
+        <svg id="chart" aria-hidden="true"></svg>
+        <div id="tip" role="status" hidden></div>
+      </div>
+      <div id="caption"></div>
+    </section>
+    <section class="panel">
+      <div class="chartHeading"><h2>Price spikes</h2>
+        <span>Above $300/MWh</span>
+      </div>
+      <p id="summary" role="status"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Market statistics by interval"><table>
+        <thead><tr><th id="time"></th><th>Avg price ($/MWh)</th><th>Peak price ($/MWh)</th><th>Avg demand (MW)</th><th>Spikes</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+  </div>
+  </div>
+  <div id="homeView" hidden>
+    <section class="panel" aria-labelledby="heatTitle">
+      <div class="chartHeading">
+        <h2 id="heatTitle">Wholesale prices by hour</h2>
+        <div id="key"></div>
+      </div>
+      <p>Median price in cents per kWh for each hour starting in AEST. Your electricity retailer sets your household rate.</p>
+      <div id="heatmap"></div>
+      <div id="patterns"></div>
+    </section>
+    <section class="panel calculator" aria-labelledby="costTitle">
+      <div>
+        <h2 id="costTitle">Appliance cost calculator</h2>
+        <p id="rateHelp">The calculator starts with an example rate of 32.5¢/kWh. Replace it with the rate on your bill for the time you run the appliance.</p>
+        <div class="fields">
+          <label>Your electricity rate
+            <span><input id="tariff" type="number" min="0" step="any" value="32.5" aria-describedby="rateHelp" inputmode="decimal" required>¢/kWh</span>
+          </label>
+          <label>Appliance
+            <select id="appliance">
+              <option value="dryer">Clothes dryer</option>
+              <option value="kettle">Kettle</option>
+              <option value="heater">Space heater</option>
+              <option value="tv">Television</option>
+              <option value="fan">Fan</option>
+              <option value="custom">Custom appliance</option>
+            </select>
+          </label>
+          <label>Average power<span><input id="watts" type="number" min="0.01" step="any" inputmode="decimal" required>W</span></label>
+          <label>Time per run<span><input id="minutes" type="number" min="0.01" step="any" inputmode="decimal" required>min</span></label>
+          <label>Runs per week<span><input id="runs" type="number" min="1" step="1" inputmode="numeric" required></span></label>
+        </div>
+        <p>Appliance settings are examples. Adjust them to match your usage. Your entries stay in this tab.</p>
+      </div>
+      <div class="estimate" role="status" aria-atomic="true">
+        Estimated cost per run
+        <strong id="perRun">—</strong>
+        <div id="energy"></div>
+        <dl>
+          <dt>Per week</dt><dd id="weekly">—</dd>
+          <dt>Per year</dt><dd id="yearly">—</dd>
+        </dl>
+        <small>Based on 52 weeks at one rate. Excludes fixed supply charges.</small>
+      </div>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to display the dashboard.</noscript>
+  <footer>Source · <a href="https://www.aemo.com.au/">AEMO</a> NSW1 price and demand data. All market times AEST. Wholesale prices exclude retail charges.</footer>
+</main>
+</body>
+</html>
