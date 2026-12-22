@@ -87,10 +87,10 @@
     <section class="panel calculator" aria-labelledby="costTitle">
       <div>
         <h2 id="costTitle">Appliance cost calculator</h2>
-        <p>Enter the usage rate from your bill. For time-of-use plans, use the rate for the time you run the appliance.</p>
+        <p id="rateHelp">The calculator starts with an example rate of 32.5¢/kWh. Replace it with the rate on your bill for the time you run the appliance.</p>
         <div class="fields">
           <label>Your electricity rate
-            <span><input id="tariff" type="number" min="0" step="any" placeholder="e.g. 32.5" inputmode="decimal" required>¢/kWh</span>
+            <span><input id="tariff" type="number" min="0" step="any" value="32.5" aria-describedby="rateHelp" inputmode="decimal" required>¢/kWh</span>
           </label>
           <label>Appliance
             <select id="appliance">
