@@ -1,0 +1,65 @@
+nav, nav a, #key, #patterns, .fields span {display:flex;align-items:center}
+nav{gap:32px;border-bottom:1px solid #cad7e3}
+nav a{padding:18px 0 15px;gap:8px;color:var(--muted);font-weight:700;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav [aria-current]{color:#066e65;border-color:currentColor}
+nav svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#homePeriod{color:#c7e1ee;margin-top:6px}
+#key{font-weight:700;font-size:13px}
+#key i{height:14px;width:17px}
+#key i:first-child{margin-left:8px;border-radius:4px 0 0 4px}
+#key i:last-child{margin-right:8px;border-radius:0 4px 4px 0}
+#heatmap table{border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:13px}
+#heatmap th,#heatmap td{text-align:center;border:0;padding:10px 0;position:static;border-radius:5px;font-weight:700}
+#heatmap th{background:none;font-size:12px;padding:4px 0}
+#heatmap tr>:first-child{width:78px;text-align:left}
+#heatmap td:hover{outline:2px solid var(--ink)}
+#patterns{flex-wrap:wrap;gap:8px 32px;font-size:13px;color:var(--muted);margin-top:16px}
+#patterns b{color:var(--ink)}
+.calculator{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+.calculator p{max-width:74ch}
+.calculator p:last-child{font-size:13px;margin:14px 0 0}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.fields label{grid-column:span 2;min-width:0;font-weight:700;font-size:13px}
+.fields label:nth-child(-n+2){grid-column:span 3}
+.fields span,.fields select{background:white;width:100%;margin-top:6px;border:1px solid #98adc0;border-radius:7px;padding:0 12px;height:44px;color:var(--muted)}
+.fields input,.fields select{font:600 15px Manrope,Arial,sans-serif;color:var(--ink)}
+.fields input:focus-visible{outline:none}
+.fields input{width:100%;min-width:0;border:0;padding:0;outline:none;background:transparent}
+.fields input::placeholder{color:var(--muted)}
+.fields span:focus-within{outline:2px solid var(--price);outline-offset:1px}
+.estimate{background:#0e213c;color:#d4e5f3;border-radius:12px;padding:24px;font-weight:600;overflow-wrap:anywhere}
+.estimate strong{display:block;font-size:38px;line-height:1.35;color:#51ead0;letter-spacing:-.03em}
+.estimate dl{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:14px 0;border-block:1px solid #40546c}
+.estimate dd{margin:0;text-align:right;font-size:16px;color:white}
+.estimate small{font-weight:500}
+@media(max-width:950px){
+  .calculator{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:760px){
+  #homePeriod{font-size:13px}
+  nav{gap:20px}
+  nav a{font-size:13px;padding:14px 0 11px}
+  #homeView .chartHeading{gap:8px}
+  #heatmap table{font-size:11px;border-spacing:2px}
+  #heatmap th{font-size:10px}
+  #heatmap tr>:first-child{width:56px}
+  #heatmap td{padding:8px 0}
+  .fields{grid-template-columns:1fr 1fr;gap:12px}
+  .fields label,.fields label:nth-child(-n+2){grid-column:span 1}
+  .fields label:nth-child(2){grid-column:1/-1;grid-row:2}
+  .fields label:first-child{grid-column:1/-1}
+  .fields input,.fields select{font-size:16px}
+  .estimate{padding:18px}
+}
+@media(max-width:420px){
+  nav svg{display:none}
+  nav{gap:0;justify-content:space-between}
+  #homeView h2{font-size:18px}
+  .fields span{padding:0 8px}
+}
+@media(max-width:360px){
+  #heatmap table{font-size:10px}
+  .fields label{font-size:12px}
+  #homeView .panel{padding:12px}
+  h1{font-size:26px}
+}

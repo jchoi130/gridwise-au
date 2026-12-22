@@ -6,7 +6,9 @@
   <link rel="icon" href="bolt.svg">
   <title>Market overview · GridWise AU</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="household.css">
   <script defer src="dashboard.js"></script>
+  <script defer src="household.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -20,10 +22,17 @@
   </svg> NSW1 <span>New South Wales &amp; ACT</span></div>
 </div>
   <div class="wrap heading">
-    <div><h1>Market overview</h1><div role="status" id="period">Loading NSW market data…</div></div>
+    <div><h1>Market overview</h1><div role="status" id="period">Loading NSW market data…</div>
+      <div id="homePeriod" hidden>Loading NSW market data…</div>
+    </div>
   </div>
 </header>
 <main class="wrap">
+  <nav aria-label="Dashboard">
+    <a href="#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Market overview</a>
+    <a href="#household"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Household Insights</a>
+  </nav>
+  <div id="marketView">
     <div class="actions">
       <h2>NSW market data</h2>
       <div id="ranges" role="group" aria-label="Time range">
@@ -64,8 +73,55 @@
       </table></div>
     </section>
   </div>
+  </div>
+  <div id="homeView" hidden>
+    <section class="panel" aria-labelledby="heatTitle">
+      <div class="chartHeading">
+        <h2 id="heatTitle">Wholesale prices by hour</h2>
+        <div id="key"></div>
+      </div>
+      <p>Median price in cents per kWh for each hour starting in AEST. Your electricity retailer sets your household rate.</p>
+      <div id="heatmap"></div>
+      <div id="patterns"></div>
+    </section>
+    <section class="panel calculator" aria-labelledby="costTitle">
+      <div>
+        <h2 id="costTitle">Appliance cost calculator</h2>
+        <p>Enter the usage rate from your bill. For time-of-use plans, use the rate for the time you run the appliance.</p>
+        <div class="fields">
+          <label>Your electricity rate
+            <span><input id="tariff" type="number" min="0" step="any" placeholder="e.g. 32.5" inputmode="decimal" required>¢/kWh</span>
+          </label>
+          <label>Appliance
+            <select id="appliance">
+              <option value="dryer">Clothes dryer</option>
+              <option value="kettle">Kettle</option>
+              <option value="heater">Space heater</option>
+              <option value="tv">Television</option>
+              <option value="fan">Fan</option>
+              <option value="custom">Custom appliance</option>
+            </select>
+          </label>
+          <label>Average power<span><input id="watts" type="number" min="0.01" step="any" inputmode="decimal" required>W</span></label>
+          <label>Time per run<span><input id="minutes" type="number" min="0.01" step="any" inputmode="decimal" required>min</span></label>
+          <label>Runs per week<span><input id="runs" type="number" min="1" step="1" inputmode="numeric" required></span></label>
+        </div>
+        <p>Appliance settings are examples. Adjust them to match your usage. Your entries stay in this tab.</p>
+      </div>
+      <div class="estimate" role="status" aria-atomic="true">
+        Estimated cost per run
+        <strong id="perRun">—</strong>
+        <div id="energy"></div>
+        <dl>
+          <dt>Per week</dt><dd id="weekly">—</dd>
+          <dt>Per year</dt><dd id="yearly">—</dd>
+        </dl>
+        <small>Based on 52 weeks at one rate. Excludes fixed supply charges.</small>
+      </div>
+    </section>
+  </div>
   <noscript>Enable JavaScript to display the dashboard.</noscript>
-  <footer>Source · <a href="https://www.aemo.com.au/">AEMO</a> NSW1 price and demand data. All times AEST. Prices are wholesale, excluding retail charges.</footer>
+  <footer>Source · <a href="https://www.aemo.com.au/">AEMO</a> NSW1 price and demand data. All market times AEST. Wholesale prices exclude retail charges.</footer>
 </main>
 </body>
 </html>

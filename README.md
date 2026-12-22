@@ -25,6 +25,12 @@ Choose 24 hours, 7 days, 30 days, 90 days or 180 days. Toggle a series in the le
 
 The dashboard uses the latest 4,320 complete hours available in AEMO's monthly files. Completed months are cached under `data/raw/`. Each five-minute interval belongs to its start time in AEST, so midnight settlements count toward the previous day. Longer views group hours into consecutive 24-hour blocks. Averages use all five-minute readings. Peaks are individual readings and spikes count intervals strictly above AUD 300/MWh, following the [Power BI prototype](powerbi/README.md).
 
+### Household Insights
+
+[Open Household Insights](https://ikelaiah.github.io/gridwise-au/#household) to compare median hourly wholesale prices for weekdays and weekends across the full snapshot. Each cell groups hourly averages by hour starting in AEST and converts AUD/MWh to cents/kWh by dividing by ten. This historical view is independent of the Market overview time range.
+
+The calculator uses your own retail usage rate. Choose an editable example or a custom appliance. Energy per run is average watts × minutes ÷ 60,000 in kWh. Multiply by your rate in cents/kWh and divide by 100 for dollars per run. The yearly estimate assumes 52 identical weeks. Fixed supply charges are excluded. If rates change during a run, calculate each part separately. Calculator inputs stay in the browser.
+
 ### Publish on GitHub Pages
 
 In your fork, enable Actions and select **Settings → Pages → Source → GitHub Actions**. Once the workflow is on the default branch, run **Actions → GridWise Pages → Run workflow**. It also runs daily. Each successful run publishes only `dist/` with a fresh snapshot. A failed build leaves the previous deployment in place. The workflow does not commit data to the repository.

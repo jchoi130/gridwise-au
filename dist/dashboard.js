@@ -61,7 +61,7 @@ function render(hours) {
 
 const visible = key => $("#"+key).getAttribute("aria-pressed") === "true";
 function draw() {
-  if (!points) return;
+  if (!points || !$("#plot").clientWidth) return;
   $("#tip").hidden = true;
   const width = $("#plot").clientWidth, bottom = $("#plot").clientHeight - 32;
   const margin = width < 500 ? 48 : 56;
@@ -167,7 +167,7 @@ async function load() {
   }
   render(168);
 }
-load().catch(error => {
+const marketReady = load().catch(error => {
   console.error(error);
   $("#period").textContent = "Market data unavailable. Check market.json and reload the page.";
 });
