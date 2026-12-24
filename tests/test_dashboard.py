@@ -43,4 +43,20 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(list(hourly(parsed)), [{
             "start": "2026-12-01T00:00", "price": 301, "demand": 7005.5,
             "peak": 312, "peakDemand": 7011, "spikes": 1,
+            "spikeReadings": [(55, 312)],
         }])
+
+    def test_spike_readings_keep_exact_minutes_and_prices(self):
+        start = datetime(2026, 11, 30, 23)
+        prices = [300] * 36
+        prices[8] = 410
+        prices[10:13] = [301, 990, 300.01]
+        rows = [(start + timedelta(minutes=5*i), price, 7000)
+                for i, price in enumerate(prices)]
+        first, second, quiet = hourly(rows)
+        self.assertEqual(first["spikeReadings"], [(40, 410), (50, 301), (55, 990)])
+        self.assertEqual(first["spikes"], 3)
+        self.assertEqual(second["spikeReadings"], [(0, 300.01)])
+        self.assertEqual(second["spikes"], 1)
+        self.assertEqual(quiet["spikes"], 0)
+        self.assertNotIn("spikeReadings", quiet)

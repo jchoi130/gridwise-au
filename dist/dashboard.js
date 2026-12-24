@@ -49,10 +49,9 @@ function render(hours) {
   }).join("");
   $("#caption").textContent = (step === 1 ? "Hourly" : "24-hour") +
     " averages · "+fmt(hours*12)+" five-minute observations";
-  $("#summary").textContent = fmt(total.spikes)+" of "+fmt(hours*12)+
-    " five-minute intervals exceeded the threshold.";
+  renderSpikes(selected, total.spikes, data.at(-hours-1));
   $("#time").textContent = (step === 1 ? "Hour" : "24 hours")+" starting (AEST)";
-  $("tbody").innerHTML = points.slice().reverse().map(p =>
+  $("#marketRows").innerHTML = points.slice().reverse().map(p =>
     `<tr><td>${date(p.start,showTime || step === 1)}</td><td>${fmt(p.price,2)}</td>
      <td>${fmt(p.peak,2)}</td><td>${fmt(p.demand,2)}</td><td>${p.spikes}</td></tr>`
   ).join("");

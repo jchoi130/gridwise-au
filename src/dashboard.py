@@ -20,6 +20,7 @@ BASE = "https://www.aemo.com.au/aemo/data/nem/priceanddemand"
 AEST = timezone(timedelta(hours=10))
 STEP = timedelta(minutes=5)
 HOURS = 180 * 24
+SPIKE_THRESHOLD = 300
 
 
 def parse_month(content, month, complete):
@@ -68,14 +69,20 @@ def read_month(month, complete):
 def hourly(rows):
     for i in range(0, len(rows) - 11, 12):
         times, prices, demands = zip(*rows[i:i + 12])
-        yield {
+        # Keep only the readings needed to reconstruct events across hour boundaries.
+        spikes = [(time.minute, price) for time, price in zip(times, prices)
+                  if price > SPIKE_THRESHOLD]
+        hour = {
             "start": times[0].isoformat(timespec="minutes"),
             "price": sum(prices) / 12,
             "demand": sum(demands) / 12,
             "peak": max(prices),
             "peakDemand": max(demands),
-            "spikes": sum(price > 300 for price in prices),
+            "spikes": len(spikes),
         }
+        if spikes:
+            hour["spikeReadings"] = spikes
+        yield hour
 
 
 def refresh():

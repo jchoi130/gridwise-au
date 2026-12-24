@@ -25,6 +25,14 @@ Choose 24 hours, 7 days, 30 days, 90 days or 180 days. Toggle a series in the le
 
 The dashboard uses the latest 4,320 complete hours available in AEMO's monthly files. Completed months are cached under `data/raw/`. Each five-minute interval belongs to its start time in AEST, so midnight settlements count toward the previous day. Longer views group hours into consecutive 24-hour blocks. Averages use all five-minute readings. Peaks are individual readings and spikes count intervals strictly above AUD 300/MWh, following the [Power BI prototype](powerbi/README.md).
 
+### Price spike events
+
+In Market overview, each run of consecutive five-minute prices strictly above AUD 300/MWh counts as one event. A price of exactly AUD 300/MWh or a gap ends the run. The threshold is a choice for this analysis. A single qualifying interval lasts five minutes.
+
+The table shows the three highest peaks first. Select a column heading to sort by start time, duration or peak price, or expand the table to see every event. Times are interval starts in AEST. Durations and peaks include only the selected range. Labels flag events that started earlier or may extend beyond the available data.
+
+Older snapshots still show interval counts. Refresh with `python src/dashboard.py` to add event details. Export CSV continues to include hourly statistics.
+
 ### Household Insights
 
 [Open Household Insights](https://ikelaiah.github.io/gridwise-au/#household) to compare median hourly wholesale prices for weekdays and weekends across the full snapshot. Each cell groups hourly averages by hour starting in AEST and converts AUD/MWh to cents/kWh by dividing by ten. This historical view is independent of the Market overview time range.

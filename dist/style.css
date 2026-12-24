@@ -18,6 +18,7 @@ header{background:#0e213c url("grid.svg") right bottom / auto 100% no-repeat;col
 .actions h2{margin-right:auto}
 #period{color:#c7e1ee}
 button:disabled{opacity:.55;cursor:default}
+button[hidden]{display:none}
 
 .bar,.heading,.actions,.brand,.region,button,.chartHeading,.legend,.axes,#ranges{display:flex;align-items:center}
 .chartHeading,.axes{justify-content:space-between}
@@ -71,6 +72,23 @@ footer{padding:24px 0 36px}
 a{color:inherit}
 .scroll{scrollbar-color:#879db3 #edf1f5}
 tbody tr:hover{background:#effaf8}
+h2+.scroll{margin-top:16px}
+#spikes p{margin-bottom:0}
+#events dl{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0}
+#events dl div{padding-left:20px;border-left:1px solid var(--line)}
+#events dl div:first-child{padding:0;border:none}
+#events dt{color:var(--muted);font-weight:600}
+#events dd{margin:2px 0 0;font-size:26px;letter-spacing:-.035em;font-weight:700}
+#events th{padding:4px 8px}
+#events th button{margin-left:auto;font-size:13px;padding:0 4px}
+#events th:first-child button{margin-left:0}
+#events th button:after{content:"↕" / ""}
+#events [aria-sort] button,#moreEvents{color:#2054cc}
+#events [aria-sort=descending] button:after{content:"↓" / ""}
+#events [aria-sort=ascending] button:after{content:"↑" / ""}
+#events small{display:block;color:var(--muted)}
+#events td:last-child{font-weight:700}
+#moreEvents{margin:12px auto 0;padding:0 14px}
 @media(prefers-reduced-motion:no-preference){
   #chart polyline{animation:trace .55s cubic-bezier(.16,1,.3,1)}
   @keyframes trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -98,6 +116,17 @@ tbody tr:hover{background:#effaf8}
   .legend{gap:4px}
   .axes{margin-top:8px}
   #chart{font-size:10px}
+  #events dl{grid-template-columns:auto auto auto}
+  #events dl div{padding:0 10px}
+  #events dl div:first-child{padding-right:8px}
+  #events dl div:last-child{padding-right:0}
+  #events dt{font-size:12px}
+  #events dd{font-size:20px}
+  #events th,#events td{padding:6px 4px;white-space:normal}
+  #events th button{font-size:12px;gap:3px;padding:0;text-align:inherit}
+  #events td{font-size:13px}
+  #events td:first-child{max-width:9em}
+  #events td:last-child{white-space:nowrap}
 }
 @media(max-width:460px){
   #ranges{flex:1}

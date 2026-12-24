@@ -7,6 +7,7 @@
   <title>Market overview · GridWise AU</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="household.css">
+  <script defer src="spikes.js"></script>
   <script defer src="dashboard.js"></script>
   <script defer src="household.js"></script>
 </head>
@@ -62,14 +63,33 @@
       </div>
       <div id="caption"></div>
     </section>
-    <section class="panel">
-      <div class="chartHeading"><h2>Price spikes</h2>
-        <span>Above $300/MWh</span>
-      </div>
+    <section class="panel" id="spikes">
+      <h2>Price spike events</h2>
       <p id="summary" role="status"></p>
+      <div id="events" hidden>
+        <dl>
+          <div><dt>Events</dt><dd id="eventCount"></dd></div>
+          <div><dt>Longest event</dt><dd id="longest"></dd></div>
+          <div><dt>Total duration</dt><dd id="elevated"></dd></div>
+        </dl>
+        <div class="scroll" tabindex="0" role="region" aria-label="Price spike events">
+          <table aria-label="Price spike events in the selected range">
+            <thead><tr>
+              <th scope="col"><button data-sort="start">Start (AEST)</button></th>
+              <th scope="col"><button data-sort="minutes">Duration</button></th>
+              <th scope="col"><button data-sort="peak">Peak ($/MWh)</button></th>
+            </tr></thead>
+            <tbody id="eventRows"></tbody>
+          </table>
+        </div>
+        <button id="moreEvents" aria-expanded="false" aria-controls="eventRows" hidden></button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Market statistics</h2>
       <div class="scroll" tabindex="0" role="region" aria-label="Market statistics by interval"><table>
-        <thead><tr><th id="time"></th><th>Avg price ($/MWh)</th><th>Peak price ($/MWh)</th><th>Avg demand (MW)</th><th>Spikes</th></tr></thead>
-        <tbody></tbody>
+        <thead><tr><th id="time"></th><th>Avg price ($/MWh)</th><th>Peak price ($/MWh)</th><th>Avg demand (MW)</th><th>Intervals above $300/MWh</th></tr></thead>
+        <tbody id="marketRows"></tbody>
       </table></div>
     </section>
   </div>
